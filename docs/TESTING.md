@@ -2,35 +2,29 @@
 
 ## Tools
 
-- [Vitest](https://vitest.dev/) with jsdom and Testing Library runs the suites in `test/`.
-- Coverage is collected with V8 (`@vitest/coverage-v8`) over `src/` (except `src/main.tsx`).
-- [Playwright](https://playwright.dev/) runs `e2e/` on Chromium against the production build (`vite preview`).
-- [axe-core](https://github.com/dequelabs/axe-core) scans every route in `e2e/routes.ts` (`e2e/a11y.spec.ts`).
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) measures `dist/` 3 times (`lighthouserc.json`).
+- Vitest runs the suites in `test/`.
+- `test/App.test.tsx` uses `@testing-library/react` with `cleanup` and `fireEvent`; it stubs `fetch` with `vi.stubGlobal` and unstubs it after each test.
+- The parser, timeline, cost and greet suites are plain Vitest tests.
 
 ## Commands
 
-```sh
-npm test                            # vitest run --coverage
-npx vitest                          # watch mode while developing
-npm run build && npm run e2e        # end-to-end and accessibility suites
-npm run check                       # every gate, in order
-```
+- Run the Vitest suites in `test/` with the project test command (for example `npx vitest run`).
+- No test calls a live model or a remote service; the only network call is `fetch`, which `test/App.test.tsx` mocks.
 
 ## Rules
 
-- Coverage must stay at or above 80 % for lines, branches, functions and statements (`vitest.config.ts`).
-  Lowering the thresholds is not allowed.
-- Test observable behavior through the accessible DOM: roles, labels and visible text, not class names.
-- Every route is listed in `e2e/routes.ts`; the end-to-end suite loads each one without console errors and the
-  accessibility suite allows zero serious or critical axe violations on each one.
-- Lighthouse budgets are asserted on the median of 3 runs: performance at least 0.9, accessibility, best
-  practices and SEO at least 0.95, and at most 150 kB of JavaScript transferred.
-- Each bug fix adds a test that fails without the fix.
-- Tests are deterministic: no network beyond the local preview server, no real clock or randomness without
-  injection, no shared state between tests.
+- Tests exercise parser, timeline and cost behavior through exported functions; App tests use accessible roles, labels and visible text.
+- App tests clean up the DOM and unstub globals after each test.
+- Bundled samples and inline OTLP fixtures are the only trace inputs; no live model or remote service is contacted.
+
+## Files
+
+- `test/otlp.test.ts` covers `parseOtlpDocument` and `parseOtlp`: `gen_ai.*` attributes (system, operation name, model, input/output tokens, tool name, tool description), boolean and double attributes, unsupported `bytesValue` ignored, string `intValue`, missing names and span ids, grouping by `traceId`, root naming, malformed resource/scope spans, `TOO_MANY_SPANS`, `INVALID_OTLP`, `EMPTY_INPUT`, `INPUT_TOO_LARGE` and `INVALID_JSON`.
+- `test/timeline.test.ts` covers `buildTimeline` (nested children sorted by start time, orphan spans as roots, parent cycles surfaced as roots, `TIMELINE_TOO_DEEP`) and `durationMs` (nanoseconds to milliseconds, negative durations clamped to zero).
+- `test/cost.test.ts` covers `stepCost` (per-model price, partial token counts, `null` for missing tokens or unknown model), `traceTotals` (token and cost sums with costed-step count) and `formatCost` (four decimals).
+- `test/App.test.tsx` covers the heading and loaders, all three bundled samples, dropped file, file input, switching between multiple traces, URL loading with mocked `fetch`, empty URL ignored, failed HTTP status, fetch rejection, invalid JSON, export without spans, timeline depth error, and price-table edits updating totals while negative prices are ignored.
+- `test/greet.test.ts` covers `greet`: trimmed name and `null` for an empty name.
 
 ## Reports
 
-Coverage goes to `coverage/`, Lighthouse results to `.lighthouseci/` and Playwright failures to `test-results/`.
-All are ignored by git.
+Vitest reports results to the console; failures identify the suite and test name.
