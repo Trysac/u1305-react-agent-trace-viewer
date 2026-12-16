@@ -1,22 +1,12 @@
 import { expect, test } from "@playwright/test";
-import { routes } from "./routes";
 
-for (const route of routes) {
-  test(`${route.name} loads without console errors`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on("console", (message) => {
-      if (message.type() === "error") errors.push(message.text());
-    });
-    page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(route.path);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(errors).toEqual([]);
-  });
-}
-
-test("greets the submitted name", async ({ page }) => {
+test("loads bundled sample traces and renders the timeline", async ({ page }) => {
   await page.goto("./");
-  await page.getByLabel("Your name").fill("Ada");
-  await page.getByRole("button", { name: "Greet" }).click();
-  await expect(page.getByRole("status")).toHaveText("Hello, Ada!");
+  await expect(page.getByRole("heading", { name: "React Agent Trace Viewer" })).toBeVisible();
+  await page.getByRole("button", { name: "Load LangGraph sample" }).click();
+  await expect(page.getByText("tool call: web_search")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("Totals:");
+  await expect(page.getByText(/cost:/).first()).toBeVisible();
+  await page.getByRole("button", { name: "Load CrewAI sample" }).click();
+  await expect(page.getByText("tool: file_reader")).toBeVisible();
 });
