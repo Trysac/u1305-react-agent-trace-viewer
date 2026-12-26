@@ -13,7 +13,7 @@
 | Lighthouse CI | Performance, accessibility, best practices and SEO budgets | Median of 3 runs reduces noise. |
 | Biome | Lint and format | One fast tool for both, single config file. |
 | gitleaks | Secret scanning | Standard scanner; runs locally and in CI. |
-| GitHub Actions + Pages + Dependabot | CI, live demo and updates | Same gates as local, free static hosting. |
+| GitHub Actions + Pages | CI and live demo | Same gates as local, free static hosting. |
 
 ## Discarded
 

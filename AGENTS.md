@@ -35,7 +35,7 @@ it fails unless `FABRICA_ALLOW_MISSING_GITLEAKS=1` is set.
 | `e2e/` | Playwright suites. `routes.ts` lists every route; `a11y.spec.ts` is factory-owned. |
 | `scripts/` | Gate runner (`check.mjs`) and docs check (`check-docs.mjs`). Factory-owned. |
 | `docs/` | Architecture, testing, security, project record, stack and decision records. |
-| `.github/` | CI wrapper, Pages deployment and Dependabot. Factory-owned. |
+| `.github/` | CI wrapper and Pages deployment. Factory-owned. |
 | `fabrica.json` | Install and check commands used by the factory. Factory-owned. |
 | `docs-manifest.json` | Documentation files the docs check requires. Factory-owned. |
 
