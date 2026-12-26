@@ -11,7 +11,6 @@ React viewer for OpenTelemetry GenAI agent traces with a timeline, tool calls, t
 |---|---|
 | `src/main.tsx` | Mounts the app into `#root` in `index.html`. |
 | `src/App.tsx` | The page: heading, form and result. |
-| `src/greet.ts` | Pure logic behind the page, tested without a browser. |
 
 Add a row when you add a module. Keep logic in plain modules and components thin, so most behavior is tested
 without rendering.

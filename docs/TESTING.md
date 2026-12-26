@@ -4,7 +4,7 @@
 
 - Vitest runs the suites in `test/`.
 - `test/App.test.tsx` uses `@testing-library/react` with `cleanup` and `fireEvent`; it stubs `fetch` with `vi.stubGlobal` and unstubs it after each test.
-- The parser, timeline, cost and greet suites are plain Vitest tests.
+- The parser, timeline and cost suites are plain Vitest tests.
 
 ## Commands
 
@@ -23,7 +23,6 @@
 - `test/timeline.test.ts` covers `buildTimeline` (nested children sorted by start time, orphan spans as roots, parent cycles surfaced as roots, `TIMELINE_TOO_DEEP`) and `durationMs` (nanoseconds to milliseconds, negative durations clamped to zero).
 - `test/cost.test.ts` covers `stepCost` (per-model price, partial token counts, `null` for missing tokens or unknown model), `traceTotals` (token and cost sums with costed-step count) and `formatCost` (four decimals).
 - `test/App.test.tsx` covers the heading and loaders, all three bundled samples, dropped file, file input, switching between multiple traces, URL loading with mocked `fetch`, empty URL ignored, failed HTTP status, fetch rejection, invalid JSON, export without spans, timeline depth error, and price-table edits updating totals while negative prices are ignored.
-- `test/greet.test.ts` covers `greet`: trimmed name and `null` for an empty name.
 
 ## Reports
 

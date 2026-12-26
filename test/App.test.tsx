@@ -68,12 +68,12 @@ describe("App", () => {
     expect(screen.getByRole("heading", { name: "React Agent Trace Viewer" })).toBeTruthy();
     expect(screen.getAllByText(/OTLP JSON/).length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Trace URL")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Load LangGraph sample" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Load LangGraph-style sample" })).toBeTruthy();
   });
 
   test("loads the bundled LangGraph sample with tokens, cost and totals", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Load LangGraph sample" }));
+    fireEvent.click(screen.getByRole("button", { name: "Load LangGraph-style sample" }));
     expect(await screen.findByText("tool call: web_search")).toBeTruthy();
     expect(screen.getAllByText("gpt-4o").length).toBeGreaterThan(0);
     expect(screen.getByText("tokens: 150 in / 90 out")).toBeTruthy();
@@ -85,9 +85,9 @@ describe("App", () => {
 
   test("loads the AutoGen and CrewAI samples with nested tool calls", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Load AutoGen sample" }));
+    fireEvent.click(screen.getByRole("button", { name: "Load AutoGen-style sample" }));
     expect(screen.getAllByText("tool: python_executor").length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("button", { name: "Load CrewAI sample" }));
+    fireEvent.click(screen.getByRole("button", { name: "Load CrewAI-style sample" }));
     expect(screen.getAllByText("tool: file_reader").length).toBeGreaterThan(0);
   });
 
@@ -225,7 +225,7 @@ describe("App", () => {
 
   test("editing the price table updates the totals", async () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Load LangGraph sample" }));
+    fireEvent.click(screen.getByRole("button", { name: "Load LangGraph-style sample" }));
     await screen.findByText("tool call: web_search");
     expect(screen.getByRole("status").textContent).toContain("$0.0054");
     fireEvent.change(screen.getByLabelText("gpt-4o input price per million tokens"), {

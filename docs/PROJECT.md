@@ -12,7 +12,7 @@ In scope:
 - Parsing `gen_ai.*` semantic convention attributes (system, operation name, model, input/output tokens, tool name/description, prompt and completion).
 - Grouping spans by `traceId` and building a nested, cycle-safe timeline.
 - Showing model, input/output tokens and cost per step from an editable per-model price table, with totals per trace.
-- Bundled sample traces from LangGraph, AutoGen and CrewAI.
+- Bundled sample traces, written by hand in the style of LangGraph, AutoGen and CrewAI.
 - Static deployment on GitHub Pages with the bundled samples.
 
 Out of scope:

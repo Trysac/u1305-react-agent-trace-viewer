@@ -6,7 +6,7 @@ React viewer for OpenTelemetry GenAI agent traces: it loads an OTLP JSON export 
 
 - Loads OTLP JSON traces from a file drop, a file picker or a URL.
 - Parses `gen_ai.*` semantic convention attributes: system, operation name, request model, input/output tokens, tool name/description, prompt and completion.
-- Bundles sample traces from three agent frameworks (LangGraph, AutoGen, CrewAI) that render as a timeline with nested tool calls.
+- Bundles three sample traces that render as a timeline with nested tool calls. They were written by hand in the style of LangGraph, AutoGen and CrewAI; they are not exports of those frameworks.
 - Each timeline step shows model, input and output tokens and cost from an editable price table; totals are shown per trace.
 - Prompt and completion attributes are shown in a collapsible block when present.
 - Everything runs in the browser; no backend, no live model, no remote service.
@@ -34,6 +34,10 @@ console.log(timeline[0]!.span.name, totals.cost);
 `durationMs(span)`, `stepCost(span, prices)`, `traceTotals(spans, prices)` and `formatCost(cost)` cover duration, per-step cost, per-trace totals and USD formatting. `stepCost` returns `null` for spans without tokens or without a model entry in the `PriceTable`; `DEFAULT_PRICES` is the editable starting table for gpt-4o, gpt-4o-mini, claude-3-5-sonnet and gemini-1.5-pro.
 
 Limits: `MAX_INPUT_BYTES` = 5,000,000 characters, `MAX_SPANS` = 5,000 spans, `MAX_DEPTH` = 64 nesting levels. The App adds `NO_TRACES` when an export parses to zero traces. `App` is exported from `src/App.tsx` and mounted by `src/main.tsx`.
+
+## Limits
+
+The viewer reads what the OpenTelemetry `gen_ai.*` conventions define. It has not been tested with traces exported by a real agent run, and a framework that uses other attribute names shows its spans without model, tokens or cost. The default prices are a starting point to edit, not a current price list.
 
 ## How to verify
 

@@ -1,4 +1,7 @@
-/** Bundled sample traces from three agent frameworks, in OTLP JSON shape. */
+/**
+ * Sample traces written by hand in OTLP JSON shape. Each one imitates a run of
+ * an agent framework; none was exported by it.
+ */
 
 export interface SampleTrace {
   id: string;
@@ -212,7 +215,7 @@ const crewai = doc([
 ]);
 
 export const SAMPLE_TRACES: SampleTrace[] = [
-  { id: "langgraph", label: "LangGraph", document: langgraph },
-  { id: "autogen", label: "AutoGen", document: autogen },
-  { id: "crewai", label: "CrewAI", document: crewai },
+  { id: "langgraph", label: "LangGraph-style", document: langgraph },
+  { id: "autogen", label: "AutoGen-style", document: autogen },
+  { id: "crewai", label: "CrewAI-style", document: crewai },
 ];
